@@ -149,9 +149,22 @@
     </script>
 </head>
 
+@{
+    if (ViewBag.ShowDialog != null && ViewBag.ShowDialog == true)
+    {
+        <script type="text/javascript">
+            $(function () {
+                $("#aModal").modal('show');
+            })
+        </script>
+    }
+}
+
 <h1>Sign Up</h1>
 <body>
     <form method="POST">
+        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+        <label asp-for="ErrorCustom"></label>
         <table>
             <tr>
                 <td>
@@ -223,7 +236,6 @@
             </tr>
         </table>
         <input type="submit" value="Submit" class="submit" />
-        <label asp-for="abc"/>
     </form>
 </body>
 
